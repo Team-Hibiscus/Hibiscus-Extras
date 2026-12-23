@@ -1,0 +1,78 @@
+package net.hibiscus.hibiscus_extras.registration;
+
+import net.hibiscus.hibiscus_extras.accessors.HibexStairBlock;
+import net.hibiscus.hibiscus_extras.block.CandleSconceBlock;
+import net.hibiscus.hibiscus_extras.block.LargeLanternBlock;
+import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
+import net.hibiscus.hibiscus_extras.registration.sets.ColouredBlockSet;
+import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredSet;
+import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredStairsSet;
+import net.hibiscus.hibiscus_extras.util.NSBlockItemHolder;
+import net.hibiscus.hibiscus_extras.util.NSColours;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+
+import java.util.*;
+
+import static net.hibiscus.hibiscus_extras.platform.Services.registry;
+
+public class HibexBlocks {
+    public static final Set<BlockSet> BLOCKSETS = new HashSet<>();
+
+    //Blocks
+    //Rocky Dirt
+    public static final NSBlockItemHolder<CandleSconceBlock> CANDLE_SCONCE = registry().registerBlockWithItem("candle_sconce", () -> new CandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
+    public static final NSBlockItemHolder<LargeLanternBlock> LARGE_LANTERN = registry().registerBlockWithItem("large_lantern", () -> new LargeLanternBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).pushReaction(PushReaction.NORMAL)));
+    public static final NSBlockItemHolder<LargeLanternBlock> LARGE_SOUL_LANTERN = registry().registerBlockWithItem("large_soul_lantern", () -> new LargeLanternBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_LANTERN).pushReaction(PushReaction.NORMAL)));
+
+    public static final BlockSet TERRACOTTA_SHINGLES = new BlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, MapColor.COLOR_ORANGE, 1.25F).baseSSW().getBlocks();
+    public static final BlockSet TERRACOTTA = new BlockSet.Builder(Blocks.TERRACOTTA, "terracotta").baseSSW().getBlocks();
+    public static final BlockSet CALCITE = new BlockSet.StoneBuilder(Blocks.CALCITE,"calcite").baseSSW().polishedSSW().brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet DRIPSTONE = new BlockSet.StoneBuilder(Blocks.DRIPSTONE_BLOCK,"dripstone_block").nameHasBlock().baseSSW().polishedSSW().brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet GRANITE = new BlockSet.StoneBuilder(Blocks.GRANITE,"granite").polishedWall(Blocks.POLISHED_GRANITE).brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet ANDESITE = new BlockSet.StoneBuilder(Blocks.ANDESITE,"andesite").polishedWall(Blocks.POLISHED_ANDESITE).brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet DIORITE = new BlockSet.StoneBuilder(Blocks.DIORITE,"diorite").polishedWall(Blocks.POLISHED_DIORITE).brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet BLACKSTONE = new BlockSet.StoneBuilder(Blocks.BLACKSTONE,"blackstone").tileSSW().pillar().getBlocks();
+    public static final BlockSet TUFF = new BlockSet.StoneBuilder(Blocks.TUFF,"tuff").tileSSW().pillar().getBlocks();
+    public static final BlockSet DEEPSLATE = new BlockSet.StoneBuilder(Blocks.DEEPSLATE,"deepslate").pillar().getBlocks();
+    public static final BlockSet STONE = new BlockSet.StoneBuilder(Blocks.STONE,"stone").polishedSSW().tileSSW().pillar().getBlocks();
+
+
+    public static final ColouredBlockSet COLOURED_TERRACOTTA_SHINGLES = new ColouredBlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, true, 1.25F).baseSSW().getColouredBlockSet();
+    public static final ColouredBlockSet COLOURED_TERRACOTTA = new ColouredBlockSet.Builder("terracotta",true, new HashMap<>(Map.ofEntries(
+            Map.entry(NSColours.WHITE, Blocks.WHITE_TERRACOTTA),
+            Map.entry(NSColours.GRAY, Blocks.GRAY_TERRACOTTA),
+            Map.entry(NSColours.LIGHT_BLUE, Blocks.LIGHT_BLUE_TERRACOTTA),
+            Map.entry(NSColours.LIGHT_GRAY, Blocks.LIGHT_GRAY_TERRACOTTA),
+            Map.entry(NSColours.LIME, Blocks.LIME_TERRACOTTA),
+            Map.entry(NSColours.BLACK, Blocks.BLACK_TERRACOTTA),
+            Map.entry(NSColours.BROWN, Blocks.BROWN_TERRACOTTA),
+            Map.entry(NSColours.MAGENTA, Blocks.MAGENTA_TERRACOTTA),
+            Map.entry(NSColours.PINK, Blocks.PINK_TERRACOTTA),
+            Map.entry(NSColours.PURPLE, Blocks.PURPLE_TERRACOTTA),
+            Map.entry(NSColours.RED, Blocks.RED_TERRACOTTA),
+            Map.entry(NSColours.BLUE, Blocks.BLUE_TERRACOTTA),
+            Map.entry(NSColours.GREEN, Blocks.GREEN_TERRACOTTA),
+            Map.entry(NSColours.ORANGE, Blocks.ORANGE_TERRACOTTA),
+            Map.entry(NSColours.YELLOW, Blocks.YELLOW_TERRACOTTA),
+            Map.entry(NSColours.CYAN, Blocks.CYAN_TERRACOTTA)
+
+    ))).baseSSW().getColouredBlockSet();
+
+
+    public static void init(){
+        BLOCKSETS.add(TERRACOTTA);
+        BLOCKSETS.add(TERRACOTTA_SHINGLES);
+        BLOCKSETS.add(ANDESITE);
+        BLOCKSETS.add(GRANITE);
+        BLOCKSETS.add(DIORITE);
+        BLOCKSETS.add(CALCITE);
+        BLOCKSETS.add(BLACKSTONE);
+        BLOCKSETS.add(TUFF);
+        BLOCKSETS.add(DRIPSTONE);
+        BLOCKSETS.add(DEEPSLATE);
+        BLOCKSETS.add(STONE);
+    }
+}

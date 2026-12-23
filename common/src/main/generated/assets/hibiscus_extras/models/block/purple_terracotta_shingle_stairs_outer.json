@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "hibiscus_extras:block/purple_terracotta_shingles",
+    "side": "hibiscus_extras:block/purple_terracotta_shingles",
+    "top": "hibiscus_extras:block/purple_terracotta_shingles"
+  }
+}

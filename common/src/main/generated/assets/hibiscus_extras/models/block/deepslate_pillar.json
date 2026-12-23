@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hibiscus_extras:block/deepslate_pillar_top",
+    "side": "hibiscus_extras:block/deepslate_pillar"
+  }
+}

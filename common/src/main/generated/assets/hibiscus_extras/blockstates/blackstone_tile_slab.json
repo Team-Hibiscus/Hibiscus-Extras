@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "hibiscus_extras:block/blackstone_tile_slab"
+    },
+    "type=double": {
+      "model": "hibiscus_extras:block/blackstone_tiles"
+    },
+    "type=top": {
+      "model": "hibiscus_extras:block/blackstone_tile_slab_top"
+    }
+  }
+}

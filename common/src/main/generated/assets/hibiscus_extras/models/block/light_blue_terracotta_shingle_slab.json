@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "hibiscus_extras:block/light_blue_terracotta_shingles",
+    "side": "hibiscus_extras:block/light_blue_terracotta_shingles",
+    "top": "hibiscus_extras:block/light_blue_terracotta_shingles"
+  }
+}

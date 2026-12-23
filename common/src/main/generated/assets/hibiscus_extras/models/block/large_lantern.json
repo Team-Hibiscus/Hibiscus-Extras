@@ -1,0 +1,8 @@
+{
+  "parent": "hibiscus_extras:block/template_large_lantern",
+  "textures": {
+    "bottom": "hibiscus_extras:block/large_lantern_bottom",
+    "side": "hibiscus_extras:block/large_lantern",
+    "top": "hibiscus_extras:block/large_lantern_top"
+  }
+}

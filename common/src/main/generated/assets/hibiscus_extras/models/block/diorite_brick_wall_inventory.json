@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "hibiscus_extras:block/diorite_bricks"
+  }
+}

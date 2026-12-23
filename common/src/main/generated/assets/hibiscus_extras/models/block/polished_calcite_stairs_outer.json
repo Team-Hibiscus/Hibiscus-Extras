@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "hibiscus_extras:block/polished_calcite",
+    "side": "hibiscus_extras:block/polished_calcite",
+    "top": "hibiscus_extras:block/polished_calcite"
+  }
+}

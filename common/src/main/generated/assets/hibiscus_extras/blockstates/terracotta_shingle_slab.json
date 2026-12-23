@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "hibiscus_extras:block/terracotta_shingle_slab"
+    },
+    "type=double": {
+      "model": "hibiscus_extras:block/terracotta_shingles"
+    },
+    "type=top": {
+      "model": "hibiscus_extras:block/terracotta_shingle_slab_top"
+    }
+  }
+}

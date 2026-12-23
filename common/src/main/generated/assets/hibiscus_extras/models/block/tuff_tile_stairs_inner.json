@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "hibiscus_extras:block/tuff_tiles",
+    "side": "hibiscus_extras:block/tuff_tiles",
+    "top": "hibiscus_extras:block/tuff_tiles"
+  }
+}
