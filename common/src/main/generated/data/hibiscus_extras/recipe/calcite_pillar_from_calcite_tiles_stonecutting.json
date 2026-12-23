@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hibiscus_extras:calcite_tiles"
+  },
+  "result": {
+    "count": 1,
+    "id": "hibiscus_extras:calcite_pillar"
+  }
+}

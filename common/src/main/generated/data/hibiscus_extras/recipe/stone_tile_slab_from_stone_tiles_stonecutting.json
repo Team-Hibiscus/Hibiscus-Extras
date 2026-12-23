@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hibiscus_extras:stone_tiles"
+  },
+  "result": {
+    "count": 2,
+    "id": "hibiscus_extras:stone_tile_slab"
+  }
+}

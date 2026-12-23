@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "hibiscus_extras:block/sandstone_bricks",
+    "side": "hibiscus_extras:block/sandstone_bricks",
+    "top": "hibiscus_extras:block/sandstone_bricks"
+  }
+}

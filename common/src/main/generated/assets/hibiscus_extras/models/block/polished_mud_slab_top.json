@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "hibiscus_extras:block/polished_mud",
+    "side": "hibiscus_extras:block/polished_mud",
+    "top": "hibiscus_extras:block/polished_mud"
+  }
+}

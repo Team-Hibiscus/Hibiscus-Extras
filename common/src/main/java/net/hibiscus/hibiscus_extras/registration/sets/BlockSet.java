@@ -80,9 +80,6 @@ public class BlockSet {
     }
 
 
-    //All Variant type constructor
-
-
     public NSBlockItemHolder<Block> getBase() {
         return base;
     }
@@ -139,6 +136,10 @@ public class BlockSet {
 
     public Set<Variant> getVariants() {
         return variants;
+    }
+
+    public boolean hasVariant(Variant v){
+        return variants.contains(v);
     }
 
     public static class Builder{

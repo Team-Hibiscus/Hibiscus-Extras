@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hibiscus_extras:blackstone_tiles"
+  },
+  "result": {
+    "count": 1,
+    "id": "hibiscus_extras:blackstone_tile_wall"
+  }
+}

@@ -20,6 +20,7 @@ import static net.hibiscus.hibiscus_extras.platform.Services.registry;
 
 public class HibexBlocks {
     public static final Set<BlockSet> BLOCKSETS = new HashSet<>();
+    public static final Set<BlockSet> STONESETS = new HashSet<>();
 
     //Blocks
     //Rocky Dirt
@@ -38,6 +39,13 @@ public class HibexBlocks {
     public static final BlockSet TUFF = new BlockSet.StoneBuilder(Blocks.TUFF,"tuff").tileSSW().pillar().getBlocks();
     public static final BlockSet DEEPSLATE = new BlockSet.StoneBuilder(Blocks.DEEPSLATE,"deepslate").pillar().getBlocks();
     public static final BlockSet STONE = new BlockSet.StoneBuilder(Blocks.STONE,"stone").polishedSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet SANDSTONE = new BlockSet.StoneBuilder(Blocks.SANDSTONE,"sandstone").brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet RED_SANDSTONE = new BlockSet.StoneBuilder(Blocks.RED_SANDSTONE,"red_sandstone").brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet MUD = new BlockSet.StoneBuilder(Blocks.PACKED_MUD,"mud").polishedSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet PRISMARINE = new BlockSet.StoneBuilder(Blocks.PRISMARINE,"prismarine").polishedSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet DARK_PRISMARINE = new BlockSet.StoneBuilder(Blocks.DARK_PRISMARINE,"dark_prismarine").polishedSSW().brickSSW().pillar().getBlocks();
+    public static final BlockSet QUARTZ = new BlockSet.StoneBuilder(Blocks.QUARTZ_BLOCK,"quartz").tileSSW().getBlocks();
+    public static final BlockSet END_STONE = new BlockSet.StoneBuilder(Blocks.END_STONE,"end_stone").polishedSSW().tileSSW().pillar().getBlocks();
 
 
     public static final ColouredBlockSet COLOURED_TERRACOTTA_SHINGLES = new ColouredBlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, true, 1.25F).baseSSW().getColouredBlockSet();
@@ -65,14 +73,38 @@ public class HibexBlocks {
     public static void init(){
         BLOCKSETS.add(TERRACOTTA);
         BLOCKSETS.add(TERRACOTTA_SHINGLES);
+        BLOCKSETS.add(STONE);
         BLOCKSETS.add(ANDESITE);
         BLOCKSETS.add(GRANITE);
         BLOCKSETS.add(DIORITE);
-        BLOCKSETS.add(CALCITE);
-        BLOCKSETS.add(BLACKSTONE);
         BLOCKSETS.add(TUFF);
+        BLOCKSETS.add(CALCITE);
         BLOCKSETS.add(DRIPSTONE);
         BLOCKSETS.add(DEEPSLATE);
-        BLOCKSETS.add(STONE);
+        BLOCKSETS.add(SANDSTONE);
+        BLOCKSETS.add(RED_SANDSTONE);
+        BLOCKSETS.add(BLACKSTONE);
+        BLOCKSETS.add(MUD);
+        BLOCKSETS.add(PRISMARINE);
+        BLOCKSETS.add(DARK_PRISMARINE);
+        BLOCKSETS.add(QUARTZ);
+        BLOCKSETS.add(END_STONE);
+        STONESETS.add(STONE);
+
+        STONESETS.add(ANDESITE);
+        STONESETS.add(GRANITE);
+        STONESETS.add(DIORITE);
+        STONESETS.add(TUFF);
+        STONESETS.add(CALCITE);
+        STONESETS.add(DRIPSTONE);
+        STONESETS.add(DEEPSLATE);
+        STONESETS.add(SANDSTONE);
+        STONESETS.add(RED_SANDSTONE);
+        STONESETS.add(BLACKSTONE);
+        STONESETS.add(MUD);
+        STONESETS.add(PRISMARINE);
+        STONESETS.add(DARK_PRISMARINE);
+        STONESETS.add(QUARTZ);
+        STONESETS.add(END_STONE);
     }
 }

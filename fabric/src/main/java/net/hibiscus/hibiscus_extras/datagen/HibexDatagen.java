@@ -23,7 +23,7 @@ public class HibexDatagen implements DataGeneratorEntrypoint {
         LOG.info("MODELS DONE");
         pack.addProvider(HibexLangGen::new);
         LOG.info("LANG DONE");
-        //pack.addProvider(NSRecipeGenerator::new);
+        pack.addProvider(HibexRecipes::new);
         pack.addProvider(HibexBlockLootTables::new);
         HibexBlockTags blockTagProvider = pack.addProvider(HibexBlockTags::new);
         //pack.addProvider((output, registries) -> new NSItemTagGenerator(output, registries, blockTagProvider));
