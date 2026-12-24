@@ -1,14 +1,17 @@
 package net.hibiscus.hibiscus_extras.registration;
 
 import net.hibiscus.hibiscus_extras.accessors.HibexStairBlock;
-import net.hibiscus.hibiscus_extras.block.CandleSconceBlock;
-import net.hibiscus.hibiscus_extras.block.LargeLanternBlock;
+import net.hibiscus.hibiscus_extras.block.*;
+import net.hibiscus.hibiscus_extras.item.CandleSconceItem;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
 import net.hibiscus.hibiscus_extras.registration.sets.ColouredBlockSet;
 import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredSet;
 import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredStairsSet;
+import net.hibiscus.hibiscus_extras.util.NSBlockHolder;
 import net.hibiscus.hibiscus_extras.util.NSBlockItemHolder;
 import net.hibiscus.hibiscus_extras.util.NSColours;
+import net.hibiscus.hibiscus_extras.util.NSHolder;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -24,7 +27,13 @@ public class HibexBlocks {
 
     //Blocks
     //Rocky Dirt
-    public static final NSBlockItemHolder<CandleSconceBlock> CANDLE_SCONCE = registry().registerBlockWithItem("candle_sconce", () -> new CandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
+    public static final NSBlockHolder<CandleSconceBlock> CANDLE_SCONCE = registry().registerBlock("candle_sconce", () -> new CandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
+    public static final NSBlockHolder<WallCandleSconceBlock> WALL_CANDLE_SCONCE = registry().registerBlock("wall_candle_sconce", () -> new WallCandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
+    public static final NSBlockHolder<CeilingCandleSconceBlock> CEILING_CANDLE_SCONCE = registry().registerBlock("ceiling_candle_sconce", () -> new CeilingCandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
+
+    public static final NSHolder<Item, CandleSconceItem> CANDLE_SCONCE_ITEM = registry().registerItem("candle_sconce", () -> new CandleSconceItem(CANDLE_SCONCE.get(),WALL_CANDLE_SCONCE.get(),CEILING_CANDLE_SCONCE.get(),new Item.Properties()));
+
+
     public static final NSBlockItemHolder<LargeLanternBlock> LARGE_LANTERN = registry().registerBlockWithItem("large_lantern", () -> new LargeLanternBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).pushReaction(PushReaction.NORMAL)));
     public static final NSBlockItemHolder<LargeLanternBlock> LARGE_SOUL_LANTERN = registry().registerBlockWithItem("large_soul_lantern", () -> new LargeLanternBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_LANTERN).pushReaction(PushReaction.NORMAL)));
 
@@ -36,16 +45,16 @@ public class HibexBlocks {
     public static final BlockSet ANDESITE = new BlockSet.StoneBuilder(Blocks.ANDESITE,"andesite").polishedWall(Blocks.POLISHED_ANDESITE).brickSSW().tileSSW().pillar().getBlocks();
     public static final BlockSet DIORITE = new BlockSet.StoneBuilder(Blocks.DIORITE,"diorite").polishedWall(Blocks.POLISHED_DIORITE).brickSSW().tileSSW().pillar().getBlocks();
     public static final BlockSet BLACKSTONE = new BlockSet.StoneBuilder(Blocks.BLACKSTONE,"blackstone").tileSSW().pillar().getBlocks();
-    public static final BlockSet TUFF = new BlockSet.StoneBuilder(Blocks.TUFF,"tuff").tileSSW().pillar().getBlocks();
-    public static final BlockSet DEEPSLATE = new BlockSet.StoneBuilder(Blocks.DEEPSLATE,"deepslate").pillar().getBlocks();
-    public static final BlockSet STONE = new BlockSet.StoneBuilder(Blocks.STONE,"stone").polishedSSW().tileSSW().pillar().getBlocks();
-    public static final BlockSet SANDSTONE = new BlockSet.StoneBuilder(Blocks.SANDSTONE,"sandstone").brickSSW().tileSSW().pillar().getBlocks();
-    public static final BlockSet RED_SANDSTONE = new BlockSet.StoneBuilder(Blocks.RED_SANDSTONE,"red_sandstone").brickSSW().tileSSW().pillar().getBlocks();
-    public static final BlockSet MUD = new BlockSet.StoneBuilder(Blocks.PACKED_MUD,"mud").polishedSSW().tileSSW().pillar().getBlocks();
-    public static final BlockSet PRISMARINE = new BlockSet.StoneBuilder(Blocks.PRISMARINE,"prismarine").polishedSSW().tileSSW().pillar().getBlocks();
-    public static final BlockSet DARK_PRISMARINE = new BlockSet.StoneBuilder(Blocks.DARK_PRISMARINE,"dark_prismarine").polishedSSW().brickSSW().pillar().getBlocks();
-    public static final BlockSet QUARTZ = new BlockSet.StoneBuilder(Blocks.QUARTZ_BLOCK,"quartz").tileSSW().getBlocks();
-    public static final BlockSet END_STONE = new BlockSet.StoneBuilder(Blocks.END_STONE,"end_stone").polishedSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet TUFF = new BlockSet.StoneBuilder(Blocks.TUFF,"tuff").putPolished(Blocks.POLISHED_TUFF).putBricks(Blocks.TUFF_BRICKS).tileSSW().pillar().getBlocks();
+    public static final BlockSet DEEPSLATE = new BlockSet.StoneBuilder(Blocks.COBBLED_DEEPSLATE,"deepslate").putPolished(Blocks.POLISHED_DEEPSLATE).putBricks(Blocks.DEEPSLATE_BRICKS).pillar().getBlocks();
+    public static final BlockSet STONE = new BlockSet.StoneBuilder(Blocks.STONE,"stone").putBricks(Blocks.STONE_BRICKS).polishedSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet SANDSTONE = new BlockSet.StoneBuilder(Blocks.SANDSTONE,"sandstone").putPolished(Blocks.CUT_SANDSTONE).brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet RED_SANDSTONE = new BlockSet.StoneBuilder(Blocks.RED_SANDSTONE,"red_sandstone").putPolished(Blocks.CUT_RED_SANDSTONE).brickSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet MUD = new BlockSet.StoneBuilder(Blocks.PACKED_MUD,"mud").putBricks(Blocks.MUD_BRICKS).polishedSSW().tileSSW().pillar().getBlocks();
+    public static final BlockSet PRISMARINE = new BlockSet.StoneBuilder(Blocks.PRISMARINE,"prismarine").putBricks(Blocks.PRISMARINE_BRICKS).polishedSSW().brickWall(Blocks.PRISMARINE_BRICKS).tileSSW().pillar().getBlocks();
+    public static final BlockSet DARK_PRISMARINE = new BlockSet.StoneBuilder(Blocks.DARK_PRISMARINE,"dark_prismarine").baseWall().polishedSSW().brickSSW().pillar().getBlocks();
+    public static final BlockSet QUARTZ = new BlockSet.StoneBuilder(Blocks.QUARTZ_BLOCK,"quartz").baseWall().polishedWall(Blocks.SMOOTH_QUARTZ, "smooth_quartz").brickSSWwithBase(Blocks.QUARTZ_BRICKS).tileSSW().getBlocks();
+    public static final BlockSet END_STONE = new BlockSet.StoneBuilder(Blocks.END_STONE,"end_stone").putBricks(Blocks.END_STONE_BRICKS).polishedSSW().tileSSW().pillar().getBlocks();
 
 
     public static final ColouredBlockSet COLOURED_TERRACOTTA_SHINGLES = new ColouredBlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, true, 1.25F).baseSSW().getColouredBlockSet();

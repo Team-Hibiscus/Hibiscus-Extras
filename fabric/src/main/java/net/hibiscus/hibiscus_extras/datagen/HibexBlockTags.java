@@ -47,6 +47,8 @@ public class HibexBlockTags extends FabricTagProvider.BlockTagProvider {
         }
 
         tag(BlockTags.CANDLES).add(CANDLE_SCONCE.getKey());
+        tag(BlockTags.CANDLES).add(WALL_CANDLE_SCONCE.getKey());
+        tag(BlockTags.CANDLES).add(CEILING_CANDLE_SCONCE.getKey());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(LARGE_LANTERN.getKey());
         tag(BlockTags.HOGLIN_REPELLENTS).add(LARGE_SOUL_LANTERN.getKey());

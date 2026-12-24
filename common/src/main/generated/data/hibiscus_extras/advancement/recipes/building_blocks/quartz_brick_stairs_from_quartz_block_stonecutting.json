@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_deepslate": {
+    "has_quartz_block": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:deepslate"
+            "items": "minecraft:quartz_block"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "hibiscus_extras:deepslate_pillar_from_deepslate_stonecutting"
+        "recipe": "hibiscus_extras:quartz_brick_stairs_from_quartz_block_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_deepslate"
+      "has_quartz_block"
     ]
   ],
   "rewards": {
     "recipes": [
-      "hibiscus_extras:deepslate_pillar_from_deepslate_stonecutting"
+      "hibiscus_extras:quartz_brick_stairs_from_quartz_block_stonecutting"
     ]
   }
 }

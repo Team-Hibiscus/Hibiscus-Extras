@@ -201,10 +201,39 @@ public class BlockSet {
             blocks.pillar = blocks.createPillar(blocks.getNameNoBlock(), () -> blocks.propertiesLike);
             return this;
         }
-        public StoneBuilder polishedWall(Block propertiesLike){
+
+        public StoneBuilder putPolished(Block block){
             blocks.variants.add(Variant.POLISHED);
-            blocks.polished = new NSBlockItemHolder<>(new NSBlockHolder<>(BuiltInRegistries.BLOCK.getResourceKey(propertiesLike).get(), () -> propertiesLike));
+            blocks.polished = new NSBlockItemHolder<>(new NSBlockHolder<>(BuiltInRegistries.BLOCK.getResourceKey(block).get(), () -> block));
+            return this;
+        }
+
+        public StoneBuilder putBricks(Block block){
+            blocks.variants.add(Variant.BRICKS);
+            blocks.bricks = new NSBlockItemHolder<>(new NSBlockHolder<>(BuiltInRegistries.BLOCK.getResourceKey(block).get(), () -> block));
+            return this;
+        }
+
+        public StoneBuilder polishedWall(Block propertiesLike, String modifiedName){
+            putPolished(propertiesLike);
+            blocks.polishedWall = blocks.createWall(modifiedName,blocks.polished);
+            return this;
+        }
+
+        public StoneBuilder polishedWall(Block propertiesLike){
+            putPolished(propertiesLike);
             blocks.polishedWall = blocks.createWall("polished_" + blocks.getName(),blocks.polished);
+            return this;
+        }
+
+        public StoneBuilder brickWall(Block propertiesLike){
+            putBricks(propertiesLike);
+            blocks.brickWall = blocks.createWall(blocks.getName() + "_brick",blocks.bricks);
+            return this;
+        }
+
+        public StoneBuilder baseWall(){
+            blocks.wall = blocks.createWall(blocks.getNameNoBlock(),blocks.base);
             return this;
         }
 
@@ -215,6 +244,14 @@ public class BlockSet {
             blocks.polishedStairs = blocks.createStairs("polished_"+blocks.getNameNoBlock(), blocks.polished);
             blocks.polishedSlab = blocks.createSlab("polished_"+blocks.getNameNoBlock(), blocks.polished);
             blocks.polishedWall = blocks.createWall("polished_"+blocks.getNameNoBlock(), blocks.polished);
+            return this;
+        }
+
+        public StoneBuilder brickSSWwithBase(Block propertiesLike){
+            putBricks(propertiesLike);
+            blocks.brickStairs = blocks.createStairs(blocks.getNameNoBlock() + "_brick", blocks.bricks);
+            blocks.brickSlab = blocks.createSlab(blocks.getNameNoBlock() + "_brick", blocks.bricks);
+            blocks.brickWall = blocks.createWall(blocks.getNameNoBlock() + "_brick", blocks.bricks);
             return this;
         }
 

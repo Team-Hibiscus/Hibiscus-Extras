@@ -47,7 +47,7 @@ public class CandleSconceBlock extends AbstractCandleBlock {
 
     //AnvilBlock
 
-    private static final DirectionProperty FACING;
+    public static final DirectionProperty FACING;
 
 
     @Override
@@ -57,10 +57,9 @@ public class CandleSconceBlock extends AbstractCandleBlock {
 
 
 
-    public CandleSconceBlock(BlockBehaviour.Properties properties) {
+    public CandleSconceBlock(Properties properties) {
         super(properties);
         this.registerDefaultState((BlockState)((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(CANDLES, 1)).setValue(LIT, false)).setValue(WATERLOGGED, false).setValue(FACING, Direction.NORTH));
-        //this.registerDefaultState((BlockState)((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(CANDLES, 1)).setValue(LIT, false)));
     }
 
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
@@ -83,7 +82,7 @@ public class CandleSconceBlock extends AbstractCandleBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState blockstate = context.getLevel().getBlockState(context.getClickedPos());
         if (blockstate.is(this)) {
-            return (BlockState)blockstate.cycle(CANDLES).setValue(FACING, context.getHorizontalDirection());
+            return (BlockState)blockstate.cycle(CANDLES);
         } else {
             FluidState fluidstate = context.getLevel().getFluidState(context.getClickedPos());
             boolean flag = fluidstate.getType() == Fluids.WATER;
@@ -96,7 +95,7 @@ public class CandleSconceBlock extends AbstractCandleBlock {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        return direction == Direction.DOWN && !this.canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
     protected FluidState getFluidState(BlockState state) {
@@ -116,6 +115,7 @@ public class CandleSconceBlock extends AbstractCandleBlock {
         builder.add(new Property[]{CANDLES, LIT, WATERLOGGED, FACING});
 
     }
+    
 
     public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
         if (!(Boolean)state.getValue(WATERLOGGED) && fluidState.getType() == Fluids.WATER) {
@@ -149,6 +149,8 @@ public class CandleSconceBlock extends AbstractCandleBlock {
         return Block.canSupportCenter(level, pos.below(), Direction.UP);
     }
 
+
+
     static {
         FACING = HorizontalDirectionalBlock.FACING;
         CANDLES = BlockStateProperties.CANDLES;
@@ -161,11 +163,10 @@ public class CandleSconceBlock extends AbstractCandleBlock {
             int2objectmap.put(1, ImmutableList.of(new Vec3((double)0.5F, (double)0.5F, (double)0.5F)));
             int2objectmap.put(2, ImmutableList.of(new Vec3((double)0.375F, 0.44, (double)0.5F), new Vec3((double)0.625F, (double)0.5F, 0.44)));
             int2objectmap.put(3, ImmutableList.of(new Vec3((double)0.5F, 0.313, (double)0.625F), new Vec3((double)0.375F, 0.44, (double)0.5F), new Vec3(0.56, (double)0.5F, 0.44)));
-            int2objectmap.put(4, ImmutableList.of(new Vec3(0.44, 0.313, 0.56), new Vec3((double)0.625F, 0.44, 0.56), new Vec3((double)0.375F, 0.44, (double)0.375F), new Vec3(0.56, (double)0.5F, (double)0.375F)));
             return Int2ObjectMaps.unmodifiable(int2objectmap);
         });
-        ONE_AABB = Block.box((double)7.0F, (double)0.0F, (double)7.0F, (double)9.0F, (double)6.0F, (double)9.0F);
-        TWO_AABB = Block.box((double)5.0F, (double)0.0F, (double)6.0F, (double)11.0F, (double)6.0F, (double)9.0F);
-        THREE_AABB = Block.box((double)5.0F, (double)0.0F, (double)6.0F, (double)10.0F, (double)6.0F, (double)11.0F);
+        ONE_AABB = Block.box((double)7.0F, (double)2.0F, (double)7.0F, (double)9.0F, (double)6.0F, (double)9.0F);
+        TWO_AABB = Block.box((double)5.0F, (double)2.0F, (double)6.0F, (double)11.0F, (double)6.0F, (double)9.0F);
+        THREE_AABB = Block.box((double)5.0F, (double)2.0F, (double)6.0F, (double)10.0F, (double)6.0F, (double)11.0F);
     }
 }

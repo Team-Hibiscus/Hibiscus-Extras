@@ -1,8 +1,8 @@
-// 1.21.1	2026-12-24T02:12:08.5955732	Hibiscus Extras/Tags for minecraft:block
-e8cfb98b51ad8afc601fe0e4e33a7f69cdfec468 data\minecraft\tags\block\mineable\pickaxe.json
+// 1.21.1	2026-12-25T02:35:24.4847189	Hibiscus Extras/Tags for minecraft:block
+d86360f9d9a8a57511f427ca23f95f5604b9bf9f data\minecraft\tags\block\mineable\pickaxe.json
 e73d6970b65712495f5535f0ece00f935ee22d3b data\minecraft\tags\block\hoglin_repellents.json
-d456866fa1ce56397e0bcc55e01fc3a15d2b7caa data\minecraft\tags\block\walls.json
-7ec7a034139ac8762d3ffada17f413a0b26e248b data\minecraft\tags\block\slabs.json
-8c5641079930f5be0480fc0dca389d00034c828a data\minecraft\tags\block\candles.json
+9e1708a8d07218fe54263f4300543b35dedbfe36 data\minecraft\tags\block\walls.json
+ca3b5cc0a4b630d702a181ed7c6d71ed4b720fbd data\minecraft\tags\block\slabs.json
+6a1c92278f82d7ef4c060e5ac4e8aeab74300596 data\minecraft\tags\block\candles.json
 e73d6970b65712495f5535f0ece00f935ee22d3b data\minecraft\tags\block\piglin_repellents.json
-cec5b77b96241923b9577ee6aa39acb649989a31 data\minecraft\tags\block\stairs.json
+744d54018bf62c1884549188a0c95929293a90b8 data\minecraft\tags\block\stairs.json

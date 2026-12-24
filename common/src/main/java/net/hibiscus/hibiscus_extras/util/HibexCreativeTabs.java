@@ -15,7 +15,7 @@ public class HibexCreativeTabs {
     public static void hibexCreativeTabItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output){
         output.accept(LARGE_LANTERN.get());
         output.accept(LARGE_SOUL_LANTERN.get());
-        output.accept(CANDLE_SCONCE.get());
+        //output.accept(CANDLE_SCONCE.get());
 
         ekokenakhrein(output, TERRACOTTA_SHINGLES, COLOURED_TERRACOTTA_SHINGLES);
         ekokenakhrein(output, TERRACOTTA, COLOURED_TERRACOTTA);

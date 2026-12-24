@@ -60,10 +60,17 @@ public class HibexRecipes extends FabricRecipeProvider {
             if(bs.hasWall(v)) wall(exporter, RecipeCategory.BUILDING_BLOCKS, bs.getWall(v).asItem(), bs.getBase(v).asItem());
         }
 
-        if (bs.hasBase(BlockSet.Variant.POLISHED)){
+        if (bs.getBase(BlockSet.Variant.POLISHED) != null){
             polished(exporter, RecipeCategory.BUILDING_BLOCKS, bs.getBase(BlockSet.Variant.POLISHED).asItem(), bs.getBase().asItem());
         }
-
+        LOGGER.info("{} POLISHED DONE", bs.getName());
+        if (bs.getBase(BlockSet.Variant.BRICKS) != null){
+            polished(exporter, RecipeCategory.BUILDING_BLOCKS, bs.getBase(BlockSet.Variant.BRICKS).asItem(), bs.getBase(BlockSet.Variant.POLISHED).asItem());
+        }
+//        if (bs.hasBase(BlockSet.Variant.BRICKS)){
+//            polished(exporter, RecipeCategory.BUILDING_BLOCKS, bs.getBase(BlockSet.Variant.BRICKS).asItem(), bs.getBase(BlockSet.Variant.POLISHED).asItem());
+//        }
+        LOGGER.info("{} BRICKS DONE", bs.getName());
     }
 
 
