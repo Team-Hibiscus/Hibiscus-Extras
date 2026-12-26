@@ -1,8 +1,10 @@
 package net.hibiscus.hibiscus_extras.util;
 
+import net.hibiscus.hibiscus_extras.item.CandleSconceItem;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
 import net.hibiscus.hibiscus_extras.registration.sets.ColouredBlockSet;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -10,12 +12,14 @@ import net.minecraft.world.level.block.Block;
 import java.util.function.BiConsumer;
 
 import static net.hibiscus.hibiscus_extras.registration.HibexBlocks.*;
+import static net.hibiscus.hibiscus_extras.registration.HibexItems.CANDLE_SCONCE_ITEMS;
 
 public class HibexCreativeTabs {
     public static void hibexCreativeTabItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output){
         output.accept(LARGE_LANTERN.get());
         output.accept(LARGE_SOUL_LANTERN.get());
-        //output.accept(CANDLE_SCONCE.get());
+
+        for(NSHolder<Item, CandleSconceItem> h : CANDLE_SCONCE_ITEMS) output.accept(h.get());
 
         ekokenakhrein(output, TERRACOTTA_SHINGLES, COLOURED_TERRACOTTA_SHINGLES);
         ekokenakhrein(output, TERRACOTTA, COLOURED_TERRACOTTA);

@@ -1,10 +1,11 @@
 package net.hibiscus.hibiscus_extras.registration.sets;
 
 import net.hibiscus.hibiscus_extras.accessors.HibexStairBlock;
+import net.hibiscus.hibiscus_extras.block.HibexRotatableBlock;
+import net.hibiscus.hibiscus_extras.block.HibexRotatableSlabBlock;
 import net.hibiscus.hibiscus_extras.util.NSBlockHolder;
 import net.hibiscus.hibiscus_extras.util.NSBlockItemHolder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.BlockFamily;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -26,13 +27,14 @@ public class BlockSet {
     private boolean hasPolished;
     private boolean hasTiles;
     private boolean hasBricks;
+    private boolean rotatableBase = false;
     private final List<NSBlockItemHolder<? extends Block>> allBlocks;
     private Set<Variant> variants;
 
-    private NSBlockItemHolder<Block> base;
-    private NSBlockItemHolder<HibexStairBlock> stairs;
-    private NSBlockItemHolder<SlabBlock> slab;
-    private NSBlockItemHolder<WallBlock> wall;
+    private NSBlockItemHolder<? extends Block> base;
+    private NSBlockItemHolder<? extends HibexStairBlock> stairs;
+    private NSBlockItemHolder<? extends SlabBlock> slab;
+    private NSBlockItemHolder<? extends WallBlock> wall;
 
     private NSBlockItemHolder<RotatedPillarBlock> pillar;
 
@@ -62,7 +64,6 @@ public class BlockSet {
         this.variants = new HashSet<>();
 
         variants.add(Variant.BASE);
-        this.base = createBasic(getName(), ()->propertiesLike);
     }
 
 
@@ -80,16 +81,16 @@ public class BlockSet {
     }
 
 
-    public NSBlockItemHolder<Block> getBase() {
+    public NSBlockItemHolder<? extends Block> getBase() {
         return base;
     }
-    public NSBlockItemHolder<SlabBlock> getSlab() {
+    public NSBlockItemHolder<? extends SlabBlock> getSlab() {
         return slab;
     }
-    public NSBlockItemHolder<HibexStairBlock> getStairs() {
+    public NSBlockItemHolder<? extends HibexStairBlock> getStairs() {
         return stairs;
     }
-    public NSBlockItemHolder<WallBlock> getWall() {
+    public NSBlockItemHolder<? extends WallBlock> getWall() {
         return wall;
     }
     public NSBlockItemHolder<RotatedPillarBlock> getPillar(){
@@ -97,15 +98,15 @@ public class BlockSet {
     }
 
 
-    public NSBlockItemHolder<Block> getBase(Variant type) {
+    public NSBlockItemHolder<? extends Block> getBase(Variant type) {
         return switch (type){
-            case BASE -> base;
+            case BASE -> getBase();
             case POLISHED -> polished;
             case BRICKS -> bricks;
             case TILES -> tiles;
         };
     }
-    public NSBlockItemHolder<SlabBlock> getSlab(Variant type) {
+    public NSBlockItemHolder<? extends SlabBlock> getSlab(Variant type) {
         return switch (type){
             case BASE -> slab;
             case POLISHED -> polishedSlab;
@@ -113,7 +114,7 @@ public class BlockSet {
             case TILES -> tileSlab;
         };
     }
-    public NSBlockItemHolder<HibexStairBlock> getStairs(Variant type) {
+    public NSBlockItemHolder<? extends HibexStairBlock> getStairs(Variant type) {
         return switch (type){
             case BASE -> stairs;
             case POLISHED -> polishedStairs;
@@ -121,7 +122,7 @@ public class BlockSet {
             case TILES -> tileStairs;
         };
     }
-    public NSBlockItemHolder<WallBlock> getWall(Variant type) {
+    public NSBlockItemHolder<? extends WallBlock> getWall(Variant type) {
         return switch (type){
             case BASE -> wall;
             case POLISHED -> polishedWall;
@@ -130,8 +131,8 @@ public class BlockSet {
         };
     }
 
-    public NSBlockItemHolder<? extends Block> getVariant(Variant type) {
-        return getBase(type);
+    public boolean isRotatableBase() {
+        return rotatableBase;
     }
 
     public Set<Variant> getVariants() {
@@ -145,8 +146,12 @@ public class BlockSet {
     public static class Builder{
         private final BlockSet blocks;
 
-        public Builder(String name, Block propertiesLike, MapColor mapColor, float hardness) {
+        public Builder(String name, Block propertiesLike, MapColor mapColor, float hardness, boolean hasRotatable) {
             this.blocks = new BlockSet(name, propertiesLike, mapColor, hardness);
+            blocks.rotatableBase = hasRotatable;
+            if(hasRotatable) blocks.base = blocks.createRotatableBasic(blocks.getName(), ()->propertiesLike);
+            else blocks.base = blocks.createBasic(blocks.getName(), ()->propertiesLike);
+
         }
 
         public Builder(Block propertiesLike, String name){
@@ -161,21 +166,21 @@ public class BlockSet {
 
         public Builder baseSSW(){
             //SSW = Stair Slab Wall
-            blocks.stairs = blocks.createStairs(blocks.getName(), blocks.base);
-            blocks.slab = blocks.createSlab(blocks.getName(), blocks.base);
-            blocks.wall = blocks.createWall(blocks.getName(), blocks.base);
+            blocks.stairs = blocks.createStairs(blocks.getName(), blocks.getBase());
+            this.slab();
+            blocks.wall = blocks.createWall(blocks.getName(), blocks.getBase());
             return this;
         }
         public Builder stairs(){
-            blocks.stairs = blocks.createStairs(blocks.getName(), blocks.base);
+            blocks.stairs = blocks.createStairs(blocks.getName(), blocks.getBase());
             return this;
         }
         public Builder slab(){
-            blocks.slab = blocks.createSlab(blocks.getName(), blocks.base);
+            blocks.slab = blocks.rotatableBase ? blocks.createRotatableSlab(blocks.getName(), blocks.getBase()) : blocks.createSlab(blocks.getName(), blocks.getBase());
             return this;
         }
         public Builder wall(){
-            blocks.wall = blocks.createWall(blocks.getName(), blocks.base);
+            blocks.wall = blocks.createWall(blocks.getName(), blocks.getBase());
             return this;
         }
     }
@@ -330,25 +335,39 @@ public class BlockSet {
         return holder;
     }
 
-    private NSBlockItemHolder<HibexStairBlock> createStairs(String name, Supplier<Block> template) {
+    private NSBlockItemHolder<HibexRotatableBlock> createRotatableBasic(String name, Supplier<Block> template){
+        NSBlockItemHolder<HibexRotatableBlock> holder = null;
+        if(hasBase) holder = registry().registerBlockWithItem(name+(nameHasS?"s":""), () -> new HibexRotatableBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
+        else holder = registry().registerBlockWithItem(name+(nameHasS?"s":""), () -> new HibexRotatableBlock(BlockBehaviour.Properties.ofFullCopy(template.get())));
+        allBlocks.add(holder);
+        return holder;
+    }
+
+    private NSBlockItemHolder<HibexStairBlock> createStairs(String name, Supplier<? extends Block> template) {
         NSBlockItemHolder<HibexStairBlock> holder = registry().registerBlockWithItem(name + "_stairs", () -> new HibexStairBlock(template.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(template.get())));
         allBlocks.add(holder);
         return holder;
     }
 
-    private NSBlockItemHolder<RotatedPillarBlock> createPillar(String name, Supplier<Block> template){
+    private NSBlockItemHolder<RotatedPillarBlock> createPillar(String name, Supplier<? extends Block> template){
         NSBlockItemHolder<RotatedPillarBlock> holder = registry().registerBlockWithItem(name + "_pillar",() -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(template.get())));
         allBlocks.add(holder);
         return holder;
     }
 
-    private NSBlockItemHolder<SlabBlock> createSlab(String name, Supplier<Block> template) {
+    private NSBlockItemHolder<SlabBlock> createSlab(String name, Supplier<? extends Block> template) {
         NSBlockItemHolder<SlabBlock> holder = registry().registerBlockWithItem(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(template.get())));
         allBlocks.add(holder);
         return holder;
     }
 
-    private NSBlockItemHolder<WallBlock> createWall(String name, Supplier<Block> template) {
+    private NSBlockItemHolder<HibexRotatableSlabBlock> createRotatableSlab(String name, Supplier<? extends Block> template) {
+        NSBlockItemHolder<HibexRotatableSlabBlock> holder = registry().registerBlockWithItem(name + "_slab", () -> new HibexRotatableSlabBlock(BlockBehaviour.Properties.ofFullCopy(template.get())));
+        allBlocks.add(holder);
+        return holder;
+    }
+
+    private NSBlockItemHolder<WallBlock> createWall(String name, Supplier<? extends Block> template) {
         NSBlockItemHolder<WallBlock> holder = registry().registerBlockWithItem(name + "_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).forceSolidOn()));
         allBlocks.add(holder);
         return holder;
@@ -359,13 +378,6 @@ public class BlockSet {
         return allBlocks;
     }
 
-
-    private void registerBlockSetBasic(){
-        base = createBasic(getName(), ()->propertiesLike);
-        stairs = createStairs(getName(), base);
-        slab = createSlab(getName(),base);
-        wall = createWall(getName(),base);
-    }
 
     public static enum Variant{
         BASE("base"),

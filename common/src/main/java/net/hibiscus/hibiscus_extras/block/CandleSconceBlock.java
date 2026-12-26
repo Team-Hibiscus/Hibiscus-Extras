@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import net.hibiscus.hibiscus_extras.HibiscusExtras;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +35,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.function.ToIntFunction;
 
-public class CandleSconceBlock extends AbstractCandleBlock {
+public class CandleSconceBlock extends AbstractCandleBlock implements SimpleWaterloggedBlock {
     public static final int MAX_CANDLES = 3;
     public static final IntegerProperty CANDLES;
     public static final BooleanProperty LIT;
@@ -44,12 +45,7 @@ public class CandleSconceBlock extends AbstractCandleBlock {
     private static final VoxelShape ONE_AABB;
     private static final VoxelShape TWO_AABB;
     private static final VoxelShape THREE_AABB;
-
-    //AnvilBlock
-
     public static final DirectionProperty FACING;
-
-
     @Override
     protected MapCodec<? extends AbstractCandleBlock> codec() {
         return null;
@@ -113,9 +109,7 @@ public class CandleSconceBlock extends AbstractCandleBlock {
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(new Property[]{CANDLES, LIT, WATERLOGGED, FACING});
-
     }
-    
 
     public boolean placeLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluidState) {
         if (!(Boolean)state.getValue(WATERLOGGED) && fluidState.getType() == Fluids.WATER) {
@@ -156,7 +150,7 @@ public class CandleSconceBlock extends AbstractCandleBlock {
         CANDLES = BlockStateProperties.CANDLES;
         LIT = AbstractCandleBlock.LIT;
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
-        LIGHT_EMISSION = (p_152848_) -> (Boolean)p_152848_.getValue(LIT) ? 3 * (Integer)p_152848_.getValue(CANDLES) : 0;
+        LIGHT_EMISSION = (blockState) -> (Boolean)blockState.getValue(LIT) ? 4 * (Integer)blockState.getValue(CANDLES) : 0;
         PARTICLE_OFFSETS = (Int2ObjectMap) Util.make(() -> {
             Int2ObjectMap<List<Vec3>> int2objectmap = new Int2ObjectOpenHashMap();
             int2objectmap.defaultReturnValue(ImmutableList.of());

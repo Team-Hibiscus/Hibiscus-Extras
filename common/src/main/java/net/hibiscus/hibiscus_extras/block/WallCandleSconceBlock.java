@@ -8,6 +8,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -40,14 +41,14 @@ public class WallCandleSconceBlock extends CandleSconceBlock {
         return null;
     }
 
+    public static boolean canSurvive(LevelReader level, BlockPos pos, Direction facing) {
+        BlockPos blockpos = pos.relative(facing.getOpposite());
+        BlockState blockstate = level.getBlockState(blockpos);
+        return blockstate.isFaceSturdy(level, blockpos, facing);
+    }
+
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        return switch (state.getValue(FACING)) {
-            case SOUTH -> Block.canSupportCenter(level, pos.north(), state.getValue(FACING));
-            case EAST -> Block.canSupportCenter(level, pos.west(), state.getValue(FACING));
-            case WEST -> Block.canSupportCenter(level, pos.east(), state.getValue(FACING));
-            case NORTH -> Block.canSupportCenter(level, pos.south(), state.getValue(FACING));
-            default -> false;
-        };
+        return canSurvive(level, pos, state.getValue(FACING));
     }
 
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {

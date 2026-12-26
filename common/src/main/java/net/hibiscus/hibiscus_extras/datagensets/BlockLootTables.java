@@ -1,5 +1,6 @@
 package net.hibiscus.hibiscus_extras.datagensets;
 
+import net.hibiscus.hibiscus_extras.block.CandleSconceBlock;
 import net.hibiscus.hibiscus_extras.registration.HibexBlocks;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
 import net.hibiscus.hibiscus_extras.util.NSBlockHolder;

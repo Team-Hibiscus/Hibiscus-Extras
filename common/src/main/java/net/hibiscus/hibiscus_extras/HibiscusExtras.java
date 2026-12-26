@@ -3,6 +3,7 @@ package net.hibiscus.hibiscus_extras;
 import net.hibiscus.hibiscus_extras.datagensets.BlockLootTables;
 import net.hibiscus.hibiscus_extras.platform.Services;
 import net.hibiscus.hibiscus_extras.registration.HibexBlocks;
+import net.hibiscus.hibiscus_extras.registration.HibexItems;
 import net.hibiscus.hibiscus_extras.util.HibexCreativeTabs;
 import net.hibiscus.hibiscus_extras.util.NSColours;
 import net.minecraft.core.Registry;
@@ -27,6 +28,7 @@ public class HibiscusExtras {
         LOG.info("Hello from Common init on {}! we are currently in a {} environment!", Services.PLATFORM.getPlatformName(), Services.PLATFORM.getEnvironmentName());
         NSColours.init();
         HibexBlocks.init();
+        HibexItems.init();
 
         if (Services.PLATFORM.isModLoaded("hibiscus_extras")) {
             LOG.info("Hello to hibiscus_extras");

@@ -2,6 +2,7 @@ package net.hibiscus.hibiscus_extras.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
+import net.hibiscus.hibiscus_extras.block.HibexRotatableBlock;
 import net.hibiscus.hibiscus_extras.registration.HibexBlocks;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
 import net.hibiscus.hibiscus_extras.util.NSBlockItemHolder;
@@ -42,6 +43,9 @@ public class HibexModels extends FabricModelProvider {
 
     private static TextureMapping largeLantern(Block block){
         return (new TextureMapping()).put(TextureSlot.SIDE, getId(block)).put(TextureSlot.BOTTOM, getId(block).withSuffix("_bottom")).put(TextureSlot.TOP, getId(block).withSuffix("_top"));
+    }
+    public TextureMapping orientableBlockAllSame(Block block) {
+        return (new TextureMapping()).put(TextureSlot.SIDE, getId(block)).put(TextureSlot.FRONT, getId(block)).put(TextureSlot.TOP, getId(block));
     }
 
     public static final TexturedModel.Provider TEMPLATE_LARGE_LANTERN = createDefault(HibexModels::largeLantern, LARGE_LANTERN);
@@ -97,6 +101,10 @@ public class HibexModels extends FabricModelProvider {
 
         for(NSBlockItemHolder<?> block : SIMPLE_CUBES){
             blockModelGenerators.createTrivialCube(block.get());
+        }
+
+        for(NSBlockItemHolder<?> block : ROTATABLE_CUBES){
+            blockModelGenerators.createHorizontallyRotatedBlock(block.get(), createDefault(this::orientableBlockAllSame, ModelTemplates.CUBE_ORIENTABLE));
         }
 
         for(NSBlockItemHolder<?> block : SIMPLE_COLUMNS){

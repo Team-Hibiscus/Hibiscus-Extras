@@ -24,6 +24,7 @@ import static net.hibiscus.hibiscus_extras.platform.Services.registry;
 public class HibexBlocks {
     public static final Set<BlockSet> BLOCKSETS = new HashSet<>();
     public static final Set<BlockSet> STONESETS = new HashSet<>();
+    public static final Set<NSBlockHolder<? extends CandleSconceBlock>> CANDLE_SCONCES = new HashSet<>();
 
     //Blocks
     //Rocky Dirt
@@ -31,13 +32,11 @@ public class HibexBlocks {
     public static final NSBlockHolder<WallCandleSconceBlock> WALL_CANDLE_SCONCE = registry().registerBlock("wall_candle_sconce", () -> new WallCandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
     public static final NSBlockHolder<CeilingCandleSconceBlock> CEILING_CANDLE_SCONCE = registry().registerBlock("ceiling_candle_sconce", () -> new CeilingCandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
 
-    public static final NSHolder<Item, CandleSconceItem> CANDLE_SCONCE_ITEM = registry().registerItem("candle_sconce", () -> new CandleSconceItem(CANDLE_SCONCE.get(),WALL_CANDLE_SCONCE.get(),CEILING_CANDLE_SCONCE.get(),new Item.Properties()));
-
 
     public static final NSBlockItemHolder<LargeLanternBlock> LARGE_LANTERN = registry().registerBlockWithItem("large_lantern", () -> new LargeLanternBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).pushReaction(PushReaction.NORMAL)));
     public static final NSBlockItemHolder<LargeLanternBlock> LARGE_SOUL_LANTERN = registry().registerBlockWithItem("large_soul_lantern", () -> new LargeLanternBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_LANTERN).pushReaction(PushReaction.NORMAL)));
 
-    public static final BlockSet TERRACOTTA_SHINGLES = new BlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, MapColor.COLOR_ORANGE, 1.25F).baseSSW().getBlocks();
+    public static final BlockSet TERRACOTTA_SHINGLES = new BlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, MapColor.COLOR_ORANGE, 1.25F, true).baseSSW().getBlocks();
     public static final BlockSet TERRACOTTA = new BlockSet.Builder(Blocks.TERRACOTTA, "terracotta").baseSSW().getBlocks();
     public static final BlockSet CALCITE = new BlockSet.StoneBuilder(Blocks.CALCITE,"calcite").baseSSW().polishedSSW().brickSSW().tileSSW().pillar().getBlocks();
     public static final BlockSet DRIPSTONE = new BlockSet.StoneBuilder(Blocks.DRIPSTONE_BLOCK,"dripstone_block").nameHasBlock().baseSSW().polishedSSW().brickSSW().tileSSW().pillar().getBlocks();
@@ -57,7 +56,7 @@ public class HibexBlocks {
     public static final BlockSet END_STONE = new BlockSet.StoneBuilder(Blocks.END_STONE,"end_stone").putBricks(Blocks.END_STONE_BRICKS).polishedSSW().tileSSW().pillar().getBlocks();
 
 
-    public static final ColouredBlockSet COLOURED_TERRACOTTA_SHINGLES = new ColouredBlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, true, 1.25F).baseSSW().getColouredBlockSet();
+    public static final ColouredBlockSet COLOURED_TERRACOTTA_SHINGLES = new ColouredBlockSet.Builder("terracotta_shingles", Blocks.TERRACOTTA, true, 1.25F, true).baseSSW().getColouredBlockSet();
     public static final ColouredBlockSet COLOURED_TERRACOTTA = new ColouredBlockSet.Builder("terracotta",true, new HashMap<>(Map.ofEntries(
             Map.entry(NSColours.WHITE, Blocks.WHITE_TERRACOTTA),
             Map.entry(NSColours.GRAY, Blocks.GRAY_TERRACOTTA),
@@ -115,5 +114,9 @@ public class HibexBlocks {
         STONESETS.add(DARK_PRISMARINE);
         STONESETS.add(QUARTZ);
         STONESETS.add(END_STONE);
+
+        CANDLE_SCONCES.add(CANDLE_SCONCE);
+        CANDLE_SCONCES.add(WALL_CANDLE_SCONCE);
+        CANDLE_SCONCES.add(CEILING_CANDLE_SCONCE);
     }
 }
