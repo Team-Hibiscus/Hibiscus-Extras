@@ -1,21 +1,32 @@
 package net.hibiscus.hibiscus_extras.datagen;
 
+import com.mojang.datafixers.util.Function12;
+import com.mojang.datafixers.util.Function4;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
+import net.hibiscus.hibiscus_extras.HibiscusExtras;
 import net.hibiscus.hibiscus_extras.block.HibexRotatableBlock;
 import net.hibiscus.hibiscus_extras.registration.HibexBlocks;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
 import net.hibiscus.hibiscus_extras.util.NSBlockItemHolder;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
-import net.minecraft.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.data.models.blockstates.*;
 import net.minecraft.data.models.model.*;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.block.state.properties.StairsShape;
+import org.w3c.dom.Text;
 
 
 import java.util.Optional;
+import java.util.function.BiFunction;
 
 import static net.hibiscus.hibiscus_extras.HibiscusExtras.MOD_ID;
 import static net.hibiscus.hibiscus_extras.datagensets.BlockstateModels.*;
@@ -34,23 +45,104 @@ public class HibexModels extends FabricModelProvider {
     private static ModelTemplate block(String parent, TextureSlot... requiredTextureKeys) {
         return new ModelTemplate(Optional.of(ResourceLocation.fromNamespaceAndPath(MOD_ID, "block/" + parent)), Optional.empty(), requiredTextureKeys);
     }
-    private static ModelTemplate block(String parent, String variant, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(ResourceLocation.fromNamespaceAndPath(MOD_ID, "block/" + parent)), Optional.of(variant), requiredTextureKeys);
-    }
 
 
     private static final ModelTemplate LARGE_LANTERN = block("template_large_lantern",TextureSlot.TOP,TextureSlot.SIDE,TextureSlot.BOTTOM);
 
     private static TextureMapping largeLantern(Block block){
-        return (new TextureMapping()).put(TextureSlot.SIDE, getId(block)).put(TextureSlot.BOTTOM, getId(block).withSuffix("_bottom")).put(TextureSlot.TOP, getId(block).withSuffix("_top"));
+        return new TextureMapping().put(TextureSlot.SIDE, getId(block)).put(TextureSlot.BOTTOM, getId(block).withSuffix("_bottom")).put(TextureSlot.TOP, getId(block).withSuffix("_top"));
     }
     public TextureMapping orientableBlockAllSame(Block block) {
-        return (new TextureMapping()).put(TextureSlot.SIDE, getId(block)).put(TextureSlot.FRONT, getId(block)).put(TextureSlot.TOP, getId(block));
+        return new TextureMapping().put(TextureSlot.SIDE, getId(block)).put(TextureSlot.FRONT, getId(block)).put(TextureSlot.TOP, getId(block));
     }
 
     public static final TexturedModel.Provider TEMPLATE_LARGE_LANTERN = createDefault(HibexModels::largeLantern, LARGE_LANTERN);
 
 
+
+    private void createRotatableSlab(String blockName, Block slab, BlockModelGenerators blockStateModelGenerator){
+
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.BOTTOM, HibiscusExtras.id("block/"+blockName))
+                .put(TextureSlot.TOP, HibiscusExtras.id("block/"+blockName))
+                .put(TextureSlot.SIDE, HibiscusExtras.id("block/"+blockName));
+
+        ResourceLocation bottomModelId = ModelTemplates.SLAB_BOTTOM.create(slab, textures, blockStateModelGenerator.modelOutput);
+        ResourceLocation topModelId = ModelTemplates.SLAB_TOP.create(slab, textures, blockStateModelGenerator.modelOutput);
+        ResourceLocation doubleModelId = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(slab,"_double", textures, blockStateModelGenerator.modelOutput);
+
+        BiFunction<ResourceLocation, VariantProperties.Rotation, Variant> createVariant = (modelId, yRot) -> Variant.variant().with(VariantProperties.MODEL, modelId).with(VariantProperties.Y_ROT, yRot);
+
+        PropertyDispatch variantMap = PropertyDispatch.properties(BlockStateProperties.SLAB_TYPE, BlockStateProperties.HORIZONTAL_FACING)
+                .select(SlabType.BOTTOM, Direction.NORTH, createVariant.apply(bottomModelId, VariantProperties.Rotation.R0))
+                .select(SlabType.BOTTOM, Direction.EAST, createVariant.apply(bottomModelId, VariantProperties.Rotation.R90))
+                .select(SlabType.BOTTOM, Direction.SOUTH, createVariant.apply(bottomModelId, VariantProperties.Rotation.R180))
+                .select(SlabType.BOTTOM, Direction.WEST, createVariant.apply(bottomModelId, VariantProperties.Rotation.R270))
+
+                .select(SlabType.TOP, Direction.NORTH, createVariant.apply(topModelId, VariantProperties.Rotation.R0))
+                .select(SlabType.TOP, Direction.EAST, createVariant.apply(topModelId, VariantProperties.Rotation.R90))
+                .select(SlabType.TOP, Direction.SOUTH, createVariant.apply(topModelId, VariantProperties.Rotation.R180))
+                .select(SlabType.TOP, Direction.WEST, createVariant.apply(topModelId, VariantProperties.Rotation.R270))
+
+                .select(SlabType.DOUBLE, Direction.NORTH, createVariant.apply(doubleModelId, VariantProperties.Rotation.R0))
+                .select(SlabType.DOUBLE, Direction.EAST, createVariant.apply(doubleModelId, VariantProperties.Rotation.R90))
+                .select(SlabType.DOUBLE, Direction.SOUTH, createVariant.apply(doubleModelId, VariantProperties.Rotation.R180))
+                .select(SlabType.DOUBLE, Direction.WEST, createVariant.apply(doubleModelId, VariantProperties.Rotation.R270));
+        blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.multiVariant(slab).with(variantMap));
+        blockStateModelGenerator.delegateItemModel(slab, bottomModelId);
+    }
+
+    private void createRotatableStairs(Block block, Block stairs, BlockModelGenerators blockStateModelGenerator){
+        TexturedModel texturedModel = TexturedModel.CUBE.get(block);
+        ResourceLocation resourceLocation = ModelTemplates.STAIRS_INNER.create(stairs, texturedModel.getMapping(), blockStateModelGenerator.modelOutput);
+        ResourceLocation resourceLocation2 = ModelTemplates.STAIRS_STRAIGHT.create(stairs, texturedModel.getMapping(), blockStateModelGenerator.modelOutput);
+        ResourceLocation resourceLocation3 = ModelTemplates.STAIRS_OUTER.create(stairs, texturedModel.getMapping(), blockStateModelGenerator.modelOutput);
+        Function4<Block, ResourceLocation, ResourceLocation , ResourceLocation, BlockStateGenerator> rotStair = (stairsBlock, innerModelLocation,  straightModelLocation,  outerModelLocation) -> MultiVariantGenerator.multiVariant(stairsBlock).with(PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.HALF, BlockStateProperties.STAIRS_SHAPE)
+                .select(Direction.EAST, Half.BOTTOM, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation))
+                .select(Direction.WEST, Half.BOTTOM, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Half.BOTTOM, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, Half.BOTTOM, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.EAST, Half.BOTTOM, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation))
+                .select(Direction.WEST, Half.BOTTOM, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Half.BOTTOM, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, Half.BOTTOM, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.EAST, Half.BOTTOM, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, Half.BOTTOM, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.SOUTH, Half.BOTTOM, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation))
+                .select(Direction.NORTH, Half.BOTTOM, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.EAST, Half.BOTTOM, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation))
+                .select(Direction.WEST, Half.BOTTOM, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Half.BOTTOM, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, Half.BOTTOM, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.EAST, Half.BOTTOM, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, Half.BOTTOM, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.SOUTH, Half.BOTTOM, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation))
+                .select(Direction.NORTH, Half.BOTTOM, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+
+                .select(Direction.EAST, Half.TOP, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.WEST, Half.TOP, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Half.TOP, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, Half.TOP, StairsShape.STRAIGHT, Variant.variant().with(VariantProperties.MODEL, straightModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.EAST, Half.TOP, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.WEST, Half.TOP, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.SOUTH, Half.TOP, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.NORTH, Half.TOP, StairsShape.OUTER_RIGHT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.EAST, Half.TOP, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.WEST, Half.TOP, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Half.TOP, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, Half.TOP, StairsShape.OUTER_LEFT, Variant.variant().with(VariantProperties.MODEL, outerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.EAST, Half.TOP, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.WEST, Half.TOP, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.SOUTH, Half.TOP, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.NORTH, Half.TOP, StairsShape.INNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.EAST, Half.TOP, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.WEST, Half.TOP, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Half.TOP, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, Half.TOP, StairsShape.INNER_LEFT, Variant.variant().with(VariantProperties.MODEL, innerModelLocation).with(VariantProperties.X_ROT, VariantProperties.Rotation.R180).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270)));
+
+        blockStateModelGenerator.blockStateOutput.accept(rotStair.apply(stairs, resourceLocation, resourceLocation2, resourceLocation3));
+        blockStateModelGenerator.delegateItemModel(stairs, resourceLocation2);
+    }
 
     private void createSlab(Block block, Block slab, BlockModelGenerators blockStateModelGenerator) {
         ResourceLocation resourceLocation = ModelLocationUtils.getModelLocation(block);
@@ -80,8 +172,14 @@ public class HibexModels extends FabricModelProvider {
 
     private void generateDerivedBlocks(BlockSet bs, BlockModelGenerators blockModelGenerators){
         for(BlockSet.Variant v : bs.getVariants()) {
-            if (bs.hasSlab(v)) createSlab(bs.getBase(v).get(), bs.getSlab(v).get(), blockModelGenerators);
-            if (bs.hasStairs(v)) createStairs(bs.getBase(v).get(), bs.getStairs(v).get(), blockModelGenerators);
+            if (bs.hasSlab(v)) {
+                if(bs.isRotatableBase()) createRotatableSlab(bs.getNameWithS(), bs.getSlab(v).get(), blockModelGenerators);
+                else createSlab(bs.getBase(v).get(), bs.getSlab(v).get(), blockModelGenerators);
+            }
+            if (bs.hasStairs(v)) {
+                if(bs.isRotatableBase()) createRotatableStairs(bs.getBase().get(), bs.getStairs(v).get(), blockModelGenerators);
+                else createStairs(bs.getBase(v).get(), bs.getStairs(v).get(), blockModelGenerators);
+            }
             if (bs.hasWall(v)) createWall(bs.getBase(v).get(), bs.getWall(v).get(), blockModelGenerators);
         }
     }

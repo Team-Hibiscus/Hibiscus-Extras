@@ -3,6 +3,7 @@ package net.hibiscus.hibiscus_extras.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.hibiscus.hibiscus_extras.block.CandleSconceBlock;
+import net.hibiscus.hibiscus_extras.registration.sets.CandleSconceSet;
 import net.hibiscus.hibiscus_extras.util.NSBlockHolder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.Block;
@@ -35,6 +36,6 @@ public class HibexBlockLootTables extends FabricBlockLootTableProvider {
         for(NSBlockHolder<?> b : SELF_LOOT_TABLE) this.dropSelf(b.get());
         for(NSBlockHolder<?> b : SELF_SLAB_LOOT_TABLE) this.add(b.get(), this::createSlabItemTable);
 
-        for(NSBlockHolder<? extends CandleSconceBlock> b : CANDLE_SCONCES) this.add(b.get(), this::createCandleSconceTable);
+        for(CandleSconceSet css : CANDLE_SCONCES) for(NSBlockHolder<? extends CandleSconceBlock> block : css.getAllBlocks()) this.add(block.get(), this::createCandleSconceTable);
     }
 }

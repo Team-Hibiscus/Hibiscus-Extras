@@ -6,6 +6,7 @@ import net.hibiscus.hibiscus_extras.block.CandleSconceBlock;
 import net.hibiscus.hibiscus_extras.item.CandleSconceItem;
 import net.hibiscus.hibiscus_extras.registration.HibexBlocks;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
+import net.hibiscus.hibiscus_extras.registration.sets.CandleSconceSet;
 import net.hibiscus.hibiscus_extras.registration.sets.ColouredBlockSet;
 import net.hibiscus.hibiscus_extras.util.NSBlockHolder;
 import net.hibiscus.hibiscus_extras.util.NSColours;
@@ -67,7 +68,7 @@ public class HibexLangGen extends FabricLanguageProvider {
         generateBlockTranslations(HibexBlocks.LARGE_SOUL_LANTERN.get(), translationBuilder);
 
         //for(NSHolder<Item, CandleSconceItem> h : CANDLE_SCONCE_ITEMS) generateItemTranslations(h.get(), translationBuilder);
-        for(NSBlockHolder<? extends CandleSconceBlock> b : CANDLE_SCONCES) generateBlockTranslations(b.get(), translationBuilder);
+        for(CandleSconceSet css : CANDLE_SCONCES) for(NSBlockHolder<? extends CandleSconceBlock> block : css.getAllBlocks())  generateBlockTranslations(block.get(), translationBuilder);
 
         for (BlockSet bs : ALL_BLOCK_SHAPESETS){
             generateShapesetTranslations(bs, translationBuilder);

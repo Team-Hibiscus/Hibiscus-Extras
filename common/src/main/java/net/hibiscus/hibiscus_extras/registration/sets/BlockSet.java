@@ -317,6 +317,11 @@ public class BlockSet {
     public String getName() {
         return name;
     }
+
+    public String getNameWithS(){
+        return name + (nameHasS?"s":"");
+    }
+
     public String getNameNoBlock(){
         return nameHasBlock ? name.replaceAll(Pattern.quote("_block"),"") : name;
     }
@@ -379,7 +384,7 @@ public class BlockSet {
     }
 
 
-    public static enum Variant{
+    public enum Variant{
         BASE("base"),
         POLISHED("polished"),
         BRICKS("brick"),

@@ -4,6 +4,7 @@ import net.hibiscus.hibiscus_extras.accessors.HibexStairBlock;
 import net.hibiscus.hibiscus_extras.block.*;
 import net.hibiscus.hibiscus_extras.item.CandleSconceItem;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
+import net.hibiscus.hibiscus_extras.registration.sets.CandleSconceSet;
 import net.hibiscus.hibiscus_extras.registration.sets.ColouredBlockSet;
 import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredSet;
 import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredStairsSet;
@@ -24,13 +25,11 @@ import static net.hibiscus.hibiscus_extras.platform.Services.registry;
 public class HibexBlocks {
     public static final Set<BlockSet> BLOCKSETS = new HashSet<>();
     public static final Set<BlockSet> STONESETS = new HashSet<>();
-    public static final Set<NSBlockHolder<? extends CandleSconceBlock>> CANDLE_SCONCES = new HashSet<>();
+    public static final Set<CandleSconceSet> CANDLE_SCONCES = new HashSet<>();
+    public static final Map<NSColours.Color, CandleSconceSet> COLOURED_CANDLE_SCONCES = new HashMap<>();
 
     //Blocks
-    //Rocky Dirt
-    public static final NSBlockHolder<CandleSconceBlock> CANDLE_SCONCE = registry().registerBlock("candle_sconce", () -> new CandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
-    public static final NSBlockHolder<WallCandleSconceBlock> WALL_CANDLE_SCONCE = registry().registerBlock("wall_candle_sconce", () -> new WallCandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
-    public static final NSBlockHolder<CeilingCandleSconceBlock> CEILING_CANDLE_SCONCE = registry().registerBlock("ceiling_candle_sconce", () -> new CeilingCandleSconceBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).noOcclusion().strength(0.1F).sound(SoundType.CANDLE).lightLevel(CandleBlock.LIGHT_EMISSION).pushReaction(PushReaction.DESTROY)));
+    public static final CandleSconceSet CANDLE_SCONCE = new CandleSconceSet("candle_sconce",MapColor.SAND);
 
 
     public static final NSBlockItemHolder<LargeLanternBlock> LARGE_LANTERN = registry().registerBlockWithItem("large_lantern", () -> new LargeLanternBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).pushReaction(PushReaction.NORMAL)));
@@ -116,7 +115,10 @@ public class HibexBlocks {
         STONESETS.add(END_STONE);
 
         CANDLE_SCONCES.add(CANDLE_SCONCE);
-        CANDLE_SCONCES.add(WALL_CANDLE_SCONCE);
-        CANDLE_SCONCES.add(CEILING_CANDLE_SCONCE);
+        for(NSColours.Color c : NSColours.COLORS){
+            CandleSconceSet set = new CandleSconceSet(c.name()+"_candle_sconce", c.mapColor());
+            COLOURED_CANDLE_SCONCES.put(c, set);
+            CANDLE_SCONCES.add(set);
+        }
     }
 }

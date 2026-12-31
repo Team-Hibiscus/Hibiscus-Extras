@@ -1,13 +1,52 @@
 {
   "variants": {
-    "type=bottom": {
-      "model": "hibiscus_extras:block/red_terracotta_shingle_slab"
+    "facing=east,type=bottom": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab",
+      "y": 90
     },
-    "type=double": {
-      "model": "hibiscus_extras:block/red_terracotta_shingles"
+    "facing=east,type=double": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_double",
+      "y": 90
     },
-    "type=top": {
-      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_top"
+    "facing=east,type=top": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_top",
+      "y": 90
+    },
+    "facing=north,type=bottom": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab",
+      "y": 0
+    },
+    "facing=north,type=double": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_double",
+      "y": 0
+    },
+    "facing=north,type=top": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_top",
+      "y": 0
+    },
+    "facing=south,type=bottom": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab",
+      "y": 180
+    },
+    "facing=south,type=double": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_double",
+      "y": 180
+    },
+    "facing=south,type=top": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_top",
+      "y": 180
+    },
+    "facing=west,type=bottom": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab",
+      "y": 270
+    },
+    "facing=west,type=double": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_double",
+      "y": 270
+    },
+    "facing=west,type=top": {
+      "model": "hibiscus_extras:block/red_terracotta_shingle_slab_top",
+      "y": 270
     }
   }
 }

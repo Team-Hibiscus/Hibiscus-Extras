@@ -1,22 +1,8 @@
 package net.hibiscus.hibiscus_extras.registration.sets;
 
-import net.hibiscus.hibiscus_extras.accessors.HibexStairBlock;
-import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredSet;
-import net.hibiscus.hibiscus_extras.registration.sets.coloured_set.ColouredSet;
 import net.hibiscus.hibiscus_extras.util.NSColours;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.WallBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.material.MapColor;
-
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.function.Supplier;
-
-import static net.hibiscus.hibiscus_extras.platform.Services.registry;
 
 public class ColouredBlockSet{
     private final String name;

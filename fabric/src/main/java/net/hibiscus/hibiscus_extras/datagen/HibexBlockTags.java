@@ -2,8 +2,11 @@ package net.hibiscus.hibiscus_extras.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.hibiscus.hibiscus_extras.block.CandleSconceBlock;
 import net.hibiscus.hibiscus_extras.registration.sets.BlockSet;
+import net.hibiscus.hibiscus_extras.registration.sets.CandleSconceSet;
 import net.hibiscus.hibiscus_extras.registration.sets.ColouredBlockSet;
+import net.hibiscus.hibiscus_extras.util.NSBlockHolder;
 import net.hibiscus.hibiscus_extras.util.NSBlockItemHolder;
 import net.hibiscus.hibiscus_extras.util.NSColours;
 import net.minecraft.core.HolderLookup;
@@ -46,9 +49,9 @@ public class HibexBlockTags extends FabricTagProvider.BlockTagProvider {
             }
         }
 
-        tag(BlockTags.CANDLES).add(CANDLE_SCONCE.getKey());
-        tag(BlockTags.CANDLES).add(WALL_CANDLE_SCONCE.getKey());
-        tag(BlockTags.CANDLES).add(CEILING_CANDLE_SCONCE.getKey());
+        for(CandleSconceSet css : CANDLE_SCONCES) {
+            for(NSBlockHolder<? extends CandleSconceBlock> block : css.getAllBlocks()) tag(BlockTags.CANDLES).add(block.getKey());
+        }
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(LARGE_LANTERN.getKey());
         tag(BlockTags.HOGLIN_REPELLENTS).add(LARGE_SOUL_LANTERN.getKey());

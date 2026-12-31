@@ -12,14 +12,15 @@ import net.minecraft.world.level.block.Block;
 import java.util.function.BiConsumer;
 
 import static net.hibiscus.hibiscus_extras.registration.HibexBlocks.*;
-import static net.hibiscus.hibiscus_extras.registration.HibexItems.CANDLE_SCONCE_ITEMS;
+import static net.hibiscus.hibiscus_extras.registration.HibexItems.*;
 
 public class HibexCreativeTabs {
     public static void hibexCreativeTabItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output){
         output.accept(LARGE_LANTERN.get());
         output.accept(LARGE_SOUL_LANTERN.get());
 
-        for(NSHolder<Item, CandleSconceItem> h : CANDLE_SCONCE_ITEMS) output.accept(h.get());
+        output.accept(CANDLE_SCONCE.getItem().get());
+        for(NSColours.Color c : NSColours.COLORS) output.accept(COLOURED_CANDLE_SCONCES.get(c).getItem().get());
 
         ekokenakhrein(output, TERRACOTTA_SHINGLES, COLOURED_TERRACOTTA_SHINGLES);
         ekokenakhrein(output, TERRACOTTA, COLOURED_TERRACOTTA);
